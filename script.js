@@ -1,16 +1,5 @@
 const revealItems = document.querySelectorAll('.role, .capability, .certificate-list > div, .education-list > div');
 
-const currentRole = document.querySelector('.role-current .role-main');
-if (currentRole) {
-  const title = currentRole.querySelector('h3');
-  if (title) title.innerHTML = '<strong>IT Support &amp; Data Analyst</strong>';
-
-  const description = currentRole.querySelector('.role-description');
-  if (description) {
-    description.textContent = 'Providing end-to-end IT support while transforming operational data into clear, actionable business insights. Manage hardware and software support, system troubleshooting, asset records, and user accounts alongside SQL analysis, interactive Power BI dashboards, and data validation to improve service reliability, reporting accuracy, and operational performance.';
-  }
-}
-
 document.querySelectorAll('.project-skills strong').forEach((label) => {
   if (label.textContent.trim() === 'DAX & Analytics Skills') {
     label.textContent = 'Key Skills Demonstrated';
@@ -77,7 +66,7 @@ const routeLinks = document.querySelectorAll('.nav a, .mobile-menu a');
 
 const setActiveNavigation = (page) => {
   routeLinks.forEach((link) => {
-    const linkPage = link.hash.slice(1) || 'home';
+    const linkPage = link.hash.slice(1);
     const isActive = linkPage === page;
     link.classList.toggle('is-active', isActive);
     if (isActive) {
@@ -139,9 +128,9 @@ if (menuToggle && mobileMenu) {
 
 routeLinks.forEach((link) => {
   link.addEventListener('click', (event) => {
-    event.preventDefault();
     const page = link.hash.slice(1);
     if (!pageSections[page]) return;
+    event.preventDefault();
 
     window.history.pushState({ page }, '', `#${page}`);
     showPage(page);
