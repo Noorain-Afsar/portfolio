@@ -72,18 +72,41 @@ const pageSections = {
   contact: 'contact'
 };
 
-const requestedPage = new URLSearchParams(window.location.search).get('page');
-const selectedSection = pageSections[requestedPage];
 const topLevelSections = document.querySelectorAll('main > section');
-const activePage = pageSections[requestedPage] ? requestedPage : 'home';
+const routeLinks = document.querySelectorAll('.nav a, .mobile-menu a');
+
+const setActiveNavigation = (page) => {
+  routeLinks.forEach((link) => {
+    const linkPage = link.hash.slice(1) || 'home';
+    const isActive = linkPage === page;
+    link.classList.toggle('is-active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+};
+
+const showPage = (page) => {
+  const activePage = pageSections[page] ? page : 'home';
+  const sectionId = pageSections[activePage];
+
   document.body.dataset.page = activePage;
-document.querySelectorAll('.nav a').forEach((link) => {
-  const linkPage = new URL(link.href).searchParams.get('page') || 'home';
-  if (linkPage === activePage) {
-    link.classList.add('is-active');
-    link.setAttribute('aria-current', 'page');
-  }
-});
+  topLevelSections.forEach((section) => section.classList.add('route-hidden'));
+  document.getElementById(sectionId)?.classList.remove('route-hidden');
+  setActiveNavigation(activePage);
+};
+
+const getPageFromLocation = () => {
+  const hashPage = window.location.hash.slice(1);
+  if (pageSections[hashPage]) return hashPage;
+
+  const queryPage = new URLSearchParams(window.location.search).get('page');
+  return pageSections[queryPage] ? queryPage : 'home';
+};
+
+showPage(getPageFromLocation());
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileMenu = document.querySelector('.mobile-menu');
@@ -114,39 +137,22 @@ if (menuToggle && mobileMenu) {
   });
 }
 
-if (selectedSection) {
-  topLevelSections.forEach((section) => {
-    section.classList.add('route-hidden');
-  });
-  document.getElementById(selectedSection)?.classList.remove('route-hidden');
-} else {
-  topLevelSections.forEach((section) => {
-    if (section.id !== 'home') {
-      section.classList.add('route-hidden');
-    }
-  });
-}
-
-const routeLinks = document.querySelectorAll('.nav a, .mobile-menu a');
-const setActiveNavigation = (page) => {
-  routeLinks.forEach((link) => {
-    const linkPage = new URL(link.href).searchParams.get('page') || 'home';
-    const isActive = linkPage === page;
-    link.classList.toggle('is-active', isActive);
-    if (isActive) {
-      link.setAttribute('aria-current', 'page');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  });
-};
-
-setActiveNavigation(activePage);
-
 routeLinks.forEach((link) => {
-  const linkPage = new URL(link.href).searchParams.get('page');
-  if (!linkPage || !pageSections[linkPage]) return;
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const page = link.hash.slice(1);
+    if (!pageSections[page]) return;
+
+    window.history.pushState({ page }, '', `#${page}`);
+    showPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (mobileMenu) mobileMenu.classList.remove('is-open');
+  });
 });
+
+window.addEventListener('popstate', () => showPage(getPageFromLocation()));
+window.addEventListener('hashchange', () => showPage(getPageFromLocation()));
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {

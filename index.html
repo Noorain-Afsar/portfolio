@@ -12,29 +12,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=it-support-3">
+  <link rel="stylesheet" href="styles.css?v=routes-4">
 </head>
 <body>
   <div class="site-shell">
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Noorain Afsar home"><span>NA</span><strong>NOORAIN AFSAR</strong></a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="?page=home">Home</a>
-        <a href="?page=about">About</a>
-        <a href="?page=projects">Projects</a>
-        <a href="?page=experience">Experience</a>
-        <a href="?page=contact">Contact</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
       </nav>
       <a class="top-link" href="Noorain%20Afsar%20CV.pdf" download>Download CV <span>↗</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
         <span></span><span></span><span></span>
       </button>
       <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
-        <a href="?page=home">Home</a>
-        <a href="?page=about">About</a>
-        <a href="?page=projects">Projects</a>
-        <a href="?page=experience">Experience</a>
-        <a href="?page=contact">Contact</a>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
         <a href="Noorain%20Afsar%20CV.pdf" download>Download CV</a>
       </nav>
     </header>
@@ -48,7 +48,7 @@
           <p class="hero-intro">Translating customer, market, and operational signals into decisions that move work forward.</p>
           <p class="hero-intro">Turning business, customer, and operational data into actionable insights.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="?page=contact">Let's connect <span>↗</span></a>
+            <a class="button button-dark" href="#contact">Let's connect <span>↗</span></a>
             <a class="text-link" href="Noorain%20Afsar%20CV.pdf" download>View resume <span>↓</span></a>
           </div>
         </div>
@@ -70,13 +70,13 @@
         <div class="skills-track skills-track-two"><span>DATA CLEANING</span><i></i><span>EDA</span><i></i><span>STATISTICS</span><i></i><span>PREDICTIVE ANALYTICS</span><i></i><span>MACHINE LEARNING</span><i></i><span>ORACLE</span><i></i><span>AWS</span><i></i><span>SAGEMAKER</span><i></i><span>JUPYTER</span><i></i><span>GOOGLE COLAB</span><i></i><span>DATA CLEANING</span><i></i><span>EDA</span><i></i><span>STATISTICS</span><i></i></div>
       </section>
       <section class="home-projects" aria-label="Selected projects">
-        <div class="section-heading"><p class="section-label">/ SELECTED PROJECTS</p><a class="muted home-projects-link" href="?page=projects">View all projects ↗</a></div>
+        <div class="section-heading"><p class="section-label">/ SELECTED PROJECTS</p><a class="muted home-projects-link" href="#projects">View all projects ↗</a></div>
         <div class="home-project-gallery" id="home-project-gallery" aria-live="polite">
-          <a class="home-project-item is-current" href="?page=projects"><img src="Project%201/Sales/Sales%20Analysis%20usa%20by%20Noorain.png" alt="Retail Sales Dashboard USA"><span>01 / Sales &amp; Profitability Analysis</span></a>
-          <a class="home-project-item" href="?page=projects"><img src="Project%201/Profit/Profit%20analysis%20usa%20by%20Noorain.png" alt="Retail Profit Dashboard USA"><span>02 / Retail Profitability Dashboard</span></a>
-          <a class="home-project-item" href="?page=projects"><img src="Project%202/UAE%20Sales%20%26%20Profit%20Analysis%20PBI%20by%20Noorain.png" alt="UAE Retail Store Sales and Profit Dashboard"><span>03 / UAE Retail Store Sales &amp; Profit</span></a>
-          <a class="home-project-item" href="?page=projects"><img src="Project%203/DAX%20AnalalysisAmazon%20ByNoorain.png" alt="E-Commerce DAX Analysis Dashboard"><span>04 / E-Commerce DAX Infrastructure</span></a>
-            <a class="home-project-item" href="?page=projects"><img src="Project%204/Sales/Amazon%20Sales%20UAE.png" alt="Amazon Sales UAE Dashboard"><span>05 / Amazon Sales Analytics</span></a>
+          <a class="home-project-item is-current" href="#projects"><img src="Project%201/Sales/Sales%20Analysis%20usa%20by%20Noorain.png" alt="Retail Sales Dashboard USA"><span>01 / Sales &amp; Profitability Analysis</span></a>
+          <a class="home-project-item" href="#projects"><img src="Project%201/Profit/Profit%20analysis%20usa%20by%20Noorain.png" alt="Retail Profit Dashboard USA"><span>02 / Retail Profitability Dashboard</span></a>
+          <a class="home-project-item" href="#projects"><img src="Project%202/UAE%20Sales%20%26%20Profit%20Analysis%20PBI%20by%20Noorain.png" alt="UAE Retail Store Sales and Profit Dashboard"><span>03 / UAE Retail Store Sales &amp; Profit</span></a>
+          <a class="home-project-item" href="#projects"><img src="Project%203/DAX%20AnalalysisAmazon%20ByNoorain.png" alt="E-Commerce DAX Analysis Dashboard"><span>04 / E-Commerce DAX Infrastructure</span></a>
+            <a class="home-project-item" href="#projects"><img src="Project%204/Sales/Amazon%20Sales%20UAE.png" alt="Amazon Sales UAE Dashboard"><span>05 / Amazon Sales Analytics</span></a>
         </div>
       </section>
       </section>
@@ -230,6 +230,6 @@
       if (title) title.innerHTML = '<strong>IT Support &amp; Data Analyst</strong>';
     }
   </script>
-  <script src="script.js?v=it-support-3"></script>
+  <script src="script.js?v=routes-4"></script>
 </body>
 </html>
